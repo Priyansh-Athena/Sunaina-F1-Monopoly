@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F1 Trade-Off Monopoly</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-icon" aria-hidden="true">↔</div>
+        <div class="brand-copy">
+          <div class="eyebrow">DECISION NOTEBOOK</div>
+          <div class="brand-title">F1 Trade-Off Monopoly</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div class="season-pill"><span>RACE</span><strong id="seasonCounter">3 LAPS</strong></div>
+        <button class="nav-btn nav-main" id="garageBtn"><span class="mini-ico">⌂</span> Garage</button>
+        <button class="nav-btn nav-main" id="howToBtn"><span class="mini-ico">?</span> How to play</button>
+        <button class="nav-btn nav-main" id="newGameBtn"><span class="mini-ico">↻</span> New game</button>
+        <button class="nav-btn icon-toggle active compact-toggle" id="sfxBtn" aria-pressed="true"><span class="mini-ico">◔</span><span class="toggle-label"> SFX</span></button>
+        <button class="nav-btn icon-toggle active compact-toggle" id="musicBtn" aria-pressed="true"><span class="mini-ico">♫</span><span class="toggle-label"> Music</span></button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="board-wrap" aria-label="F1 Monopoly board">
+        <div id="board" class="board">
+          <div class="board-center">
+            <div class="center-topline">
+              <div class="round-badge">F1</div>
+              <div>
+                <div class="eyebrow">BUILD • BALANCE • RACE</div>
+                <h1>TRADE-OFF<br><span>MONOPOLY</span></h1>
+              </div>
+            </div>
+            <div class="center-car-card">
+              <div class="car-visual" id="carVisual" aria-label="Car build status"></div>
+              <div class="build-summary">
+                <div><span>Installed parts</span><strong id="buildCount">0 / 29</strong></div>
+                <div><span>Performance</span><strong id="buildPerformance">0</strong></div>
+                <div><span>Efficiency</span><strong id="buildEfficiency">—</strong></div>
+              </div>
+            </div>
+            <div class="center-footer">
+              <button class="center-action secondary" id="shopBtn">Component Shop</button>
+              <button class="center-action garage-action" id="centerGarageBtn">Open Garage</button>
+              <button class="center-action" id="quickRulesBtn">Quick rules</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side-panel" aria-label="Race dashboard">
+        <section class="panel-card progress-card">
+          <div class="panel-label-row"><span class="eyebrow">RACE PROGRESS</span><strong id="turnLabel">Turn 1</strong></div>
+          <div class="progress-line">
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+            <span id="lapLabel">Lap 1 / 3</span>
+          </div>
+        </section>
+
+        <section class="players" id="playersPanel" aria-label="Players"></section>
+
+        <div class="dashboard-main">
+          <section class="panel-card action-card" id="actionCard">
+            <div class="action-head">
+              <div class="action-copy">
+                <div class="eyebrow" id="actionEyebrow">YOUR TURN</div>
+                <h2 id="actionTitle">Ready on the grid?</h2>
+              </div>
+              <div class="dice" id="diceFace">●</div>
+            </div>
+            <p id="actionText">Roll the die, move clockwise and react to the space you land on.</p>
+            <div class="action-buttons" id="actionButtons">
+              <button class="primary-btn" id="rollBtn">Roll die</button>
+            </div>
+          </section>
+
+          <div class="dashboard-stack">
+            <section class="panel-card mini-garage-card">
+              <div class="panel-label-row">
+                <div>
+                  <div class="eyebrow">LIVE GARAGE</div>
+                  <strong class="mini-garage-title" id="miniGarageTitle">Current car</strong>
+                </div>
+                <button class="text-btn mini-open" id="miniGarageBtn">Open</button>
+              </div>
+              <div class="mini-car-visual" id="miniCarVisual"></div>
+              <div class="mini-build-stats">
+                <div><span>Parts</span><strong id="miniBuildCount">0/29</strong></div>
+                <div><span>Systems</span><strong id="miniSystems">0/10</strong></div>
+                <div><span>Perf.</span><strong id="miniPerformance">0</strong></div>
+              </div>
+            </section>
+
+            <section class="panel-card log-card">
+              <div class="panel-label-row"><span class="eyebrow">TEAM RADIO</span><button class="text-btn" id="clearLogBtn">Clear</button></div>
+              <div class="log-list" id="logList"></div>
+            </section>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div class="start-screen" id="startScreen" aria-label="Player setup">
+    <div class="setup-shell">
+      <section class="setup-hero">
+        <div class="setup-brand-row">
+          <div class="setup-badge">F1</div>
+          <div>
+            <div class="eyebrow">DECISION NOTEBOOK</div>
+            <h2>Build the fastest trade-off.</h2>
+          </div>
+        </div>
+        <div class="setup-car" id="setupCarPreview"></div>
+        <div class="setup-feature-grid">
+          <div><strong>Own</strong><span>Circuits, teams & suppliers</span></div>
+          <div><strong>Build</strong><span>29 parts across 10 systems</span></div>
+          <div><strong>Race</strong><span>Balance cost, performance & risk</span></div>
+        </div>
+        <p class="setup-note">Designed for 2–4 people sharing one PC. Take turns, negotiate, build your car and race the season.</p>
+      </section>
+
+      <section class="setup-form-card">
+        <div class="eyebrow">PLAYER SETUP</div>
+        <h1 class="setup-title">Who is on the grid?</h1>
+        <p class="setup-subtitle">Choose the number of players, name each driver, then start the game.</p>
+
+        <div class="setup-label">NUMBER OF PLAYERS</div>
+        <div class="player-count-control" id="playerCountControl" role="group" aria-label="Number of players">
+          <button class="count-btn active" data-player-count="2">2</button>
+          <button class="count-btn" data-player-count="3">3</button>
+          <button class="count-btn" data-player-count="4">4</button>
+        </div>
+
+        <div class="setup-label race-length-label">RACE LENGTH</div>
+        <div class="race-length-control">
+          <button class="lap-step" id="lapMinusBtn" type="button" aria-label="Decrease laps">−</button>
+          <label class="lap-input-wrap">
+            <input id="lapCountInput" type="number" min="1" max="10" step="1" value="3" inputmode="numeric" aria-label="Number of laps" />
+            <span>LAPS</span>
+          </label>
+          <button class="lap-step" id="lapPlusBtn" type="button" aria-label="Increase laps">+</button>
+          <div class="lap-hint"><strong>3 recommended</strong><span>Choose 1–10. First driver to finish the target triggers the final round.</span></div>
+        </div>
+
+        <div class="setup-label driver-label">DRIVER NAMES</div>
+        <div class="player-name-fields" id="playerNameFields"></div>
+
+        <div class="setup-actions">
+          <button class="primary-btn setup-start" id="startGameBtn">Start race</button>
+          <button class="secondary-btn" id="setupHowToBtn">How to play</button>
+          <button class="secondary-btn setup-cancel" id="setupCancelBtn" hidden>Back to game</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="end-screen hidden" id="endScreen" aria-label="Race results">
+    <div class="results-shell" id="endScreenContent"></div>
+  </div>
+
+  <div class="overlay hidden" id="modalOverlay" role="dialog" aria-modal="true">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
